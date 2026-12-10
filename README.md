@@ -107,3 +107,7 @@ toJSON('@int(9007199254740993)', {native: 'string'}); // JSON string
 ```
 
 Import `canonicalize` alongside the other SDK functions. The historical canonical profile remains the default and rejects native values. SDK `toJSON` rejects native values by default; explicit string projection loses type identity. Exact numbers use bigint-backed immutable values; timestamps normalize to UTC at nanosecond precision. The CLI also rejects native JSON conversion by default; `sxl to-json --native-as-string` explicitly enables lossy string projection. The candidate adds `maxExactNumberDigits` (default 4096). See [Core 0.3 fixtures](conformance/core-0.3.json). No new package has been published.
+
+## Upstream snapshot policy
+
+`upstream-snapshots.json` records the immutable central specification and fixture revision. Local copies support offline tests and preserve the npm package layout; they are not independently normative. Update the pin and corresponding files together through a reviewed PR. The Upstream snapshot integrity workflow compares every listed file byte-for-byte against the pinned central checkout. Language changes must originate in the central repository.
