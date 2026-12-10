@@ -41,6 +41,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   campaign:
+    if: github.repository == 'sxl-lang/sxl'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
