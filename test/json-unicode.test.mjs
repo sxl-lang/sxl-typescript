@@ -13,3 +13,9 @@ test("portable JSON Unicode policy",()=>{
   assert.equal(canonicalize(c),JSON.stringify(c));
  }
 });
+
+test("JSON import preserves serialization options and Unicode validation",()=>{
+ assert.equal(fromJSON('[{"id":1}]',false),"[{id:1}]");
+ assert.equal(fromJSON('[{"id":1}]',{tables:false}),"[{id:1}]");
+ for(const c of fixtures.invalid) assert.throws(()=>fromJSON(c.json,false),SyntaxError,c.id);
+});

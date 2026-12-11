@@ -62,3 +62,13 @@ test("CLI native JSON conversion is strict unless explicitly projected",()=>{
  assert.equal(cli(["validate","--native-as-string"],"true").status,2);
  assert.equal(cli(["from-json"],JSON.stringify("@int(1)")).stdout,JSON.stringify("@int(1)")+"\n");
 });
+
+
+test("CLI enforces portable JSON Unicode policy in both table modes",()=>{
+ const fixtures=JSON.parse(readFileSync(new URL("../conformance/json-unicode.json",import.meta.url),"utf8"));
+ for(const options of [[],["--no-tables"]]){
+  for(const c of fixtures.invalid){const r=cli(["from-json",...options],c.json);assert.equal(r.status,1,c.id);assert.equal(r.stdout,"",c.id);assert.match(r.stderr,/Unpaired Unicode surrogate/,c.id);}
+  for(const c of fixtures.valid){const r=cli(["from-json",...options],c.json);assert.equal(r.status,0,r.stderr);const back=cli(["to-json"],r.stdout);assert.equal(back.status,0,back.stderr);assert.deepEqual(JSON.parse(back.stdout),JSON.parse(c.json),c.id);}
+ }
+ const historical=cli(["format"],'"\\uD800"');assert.equal(historical.status,0,historical.stderr);assert.equal(JSON.parse(historical.stdout),"\ud800");
+});

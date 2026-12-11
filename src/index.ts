@@ -278,7 +278,7 @@ function encode(v: Value, options: boolean | StringifyOptions, canonical: boolea
   emit(v,0);return chunks.join("");
 }
 /** JSON import rejects isolated UTF-16 surrogates, including escaped keys. */
-export function fromJSON(json: string): string {
+export function fromJSON(json: string, options: boolean | StringifyOptions = true): string {
   const value = JSON.parse(json);
   // Inspect every lexical string, even members overwritten by JSON.parse.
   const strings = /"(?:[^"\\]|\\[\s\S])*"/g;
@@ -294,7 +294,7 @@ export function fromJSON(json: string): string {
       }
     }
   }
-  return stringify(value);
+  return stringify(value, options);
 }
 export class NativeJSONError extends TypeError {
   constructor(public readonly location:string){super("Native scalar cannot be projected to JSON at "+location);this.name="NativeJSONError";}

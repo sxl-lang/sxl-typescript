@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, openSync, closeSync, readSync } from "node:fs";
 import { TextDecoder } from "node:util";
-import { parse, stringify, toJSON, defaultLimits, ResourceLimitError } from "../dist/index.js";
+import { parse, stringify, fromJSON, toJSON, defaultLimits, ResourceLimitError } from "../dist/index.js";
 
 const help = `Usage: sxl <command> [file|-] [options]
 
@@ -85,8 +85,10 @@ function main(args) {
     if (command === "to-json") {
       output = toJSON(input, {native});
       if (pretty) output = JSON.stringify(JSON.parse(output), null, 2);
+    } else if (command === "from-json") {
+      output = fromJSON(input, tables);
     } else {
-      const value = command === "from-json" ? JSON.parse(input) : parse(input);
+      const value = parse(input);
       if (command === "validate") return 0;
       output = stringify(value, tables);
     }
