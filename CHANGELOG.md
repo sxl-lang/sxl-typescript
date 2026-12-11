@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.5.1 — CLI Unicode correction (release candidate)
+## 0.5.1 — CLI Unicode correction
 
-- Align CLI JSON import with SDK strict Unicode validation, preserving table selection and historical SXL parsing. Add optional serialization options to `fromJSON` (existing calls unchanged). See #9.
+- Align CLI JSON import with SDK strict Unicode validation, preserving table selection and historical SXL parsing. Add optional serialization options to `fromJSON` (existing calls unchanged). See #9. Published and public-install verified in workflow 48837629205; post-merge native differential 48837592742 passed.
 
 ## 0.5.0 — Core 0.3
 
