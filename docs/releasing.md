@@ -11,3 +11,5 @@ The owner must configure npm trusted publishing for GitHub organization `sxl-lan
 After passing CI and explicit owner authorization, dispatch Publish npm package on main with the exact unpublished package version. The workflow uses Node 24, npm 11.6.2, OIDC and provenance, reruns tests and benchmarks, packs the artifact, rejects existing registry versions, verifies registry integrity and clean installation, and creates a GitHub release at the published commit. Never reuse a published version. If publication succeeds but follow-up fails, verify registry integrity and rerun only failed follow-up jobs; do not republish.
 
 ESM only, Node >=22; packed browser tests cover Chromium, Firefox and WebKit. Historical release tags and provenance remain in the central repository.
+
+The owner authorized retaining the repository publication gate at true after the verified 0.5.0 release. This does not authorize future releases: each manual dispatch requires explicit owner approval. Verified release evidence: https://github.com/sxl-lang/sxl-typescript/actions/runs/48697877589.
