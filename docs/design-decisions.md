@@ -1,4 +1,6 @@
-# Design decisions
+# Historical design decisions
+
+This inherited record describes the Core 0.2 design. Native date, timestamp, integer and decimal values are implemented in Core 0.3. Current language decisions are maintained in the [central repository](https://github.com/sxl-lang/sxl/blob/main/docs/design-decisions.md).
 
 - **JSON-compatible core first:** minimize interoperability friction; extended native types are deferred.
 - **Explicit table shorthand:** reduce repeated keys while retaining deterministic expansion into records.

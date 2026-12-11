@@ -36,7 +36,7 @@ Package versions are independent of specification versions. Implementations shar
 Install the [official npm package](https://www.npmjs.com/package/@sxl-lang/core) using Node.js 22 or 24:
 
 ```sh
-npm install @sxl-lang/core
+npm install @sxl-lang/core@0.5.0
 ```
 
 ```js
@@ -47,13 +47,13 @@ console.log(fromJSON('{"id":1}'));
 console.log(toJSON('{id:1}'));
 ```
 
-ESM only, with TypeScript declarations and zero runtime dependencies. Browser CI tests the packed native ES module in Chromium, Firefox and WebKit; the CLI requires Node.js. In the candidate, `stringify(value, false)` disables tables and native structural declarations; use `{tables:false}` or `{structural:false}` to control them independently.
+ESM only, with TypeScript declarations and zero runtime dependencies. Browser CI tests the packed native ES module in Chromium, Firefox and WebKit; the CLI requires Node.js. In 0.5.0, `stringify(value, false)` disables tables and native structural declarations; use `{tables:false}` or `{structural:false}` to control them independently.
 
 For development from a checkout, run npm ci, npm test, npm run test:package and npm run benchmark:extended.
 
 ## Command-line interface
 
-The CLI is available from a built checkout via `node bin/sxl.mjs --help`. Install with `npm install -g @sxl-lang/core` and run `sxl --help`. Version 0.2.0 does not include the CLI. See the [CLI guide](docs/cli.md) for validation, formatting, JSON conversion and pipeline examples.
+The CLI is available from a built checkout via `node bin/sxl.mjs --help`. Install with `npm install -g @sxl-lang/core@0.5.0` and run `sxl --help`. Version 0.2.0 does not include the CLI. See the [CLI guide](docs/cli.md) for validation, formatting, JSON conversion and pipeline examples.
 
 ## Measured results
 
@@ -86,11 +86,11 @@ See the [provider-neutral evaluation pilot](https://github.com/sxl-lang/sxl/blob
 
 ## Resource policies
 
-The 0.4.0 SDK supports configurable parser and serializer budgets and a dedicated ResourceLimitError. See [resource limits](docs/resource-limits.md) for defaults, compatibility and security boundaries. These changes are included in the published 0.4.0 release; large documents may require overrides.
+The 0.5.0 SDK retains configurable parser and serializer budgets and a dedicated ResourceLimitError. See [resource limits](docs/resource-limits.md) for defaults, compatibility and security boundaries. These budgets were introduced in 0.4.0; large documents may require overrides.
 
 ## Canonical encoding
 
-Version 0.4.0 implements the optional [Canonical Encoding Profile 1](spec/canonical-1.md) via `canonicalize(value, {limits})`. It sorts object keys, expands tables and emits deterministic UTF-8 text without changing ordinary serialization. This API is absent from 0.3.0. The historical profile remains the default in 0.5.0. The candidate SDKs passed 68,988 cross-platform byte comparisons; finite test coverage does not prove universal conformance.
+Version 0.4.0 implements the optional [Canonical Encoding Profile 1](spec/canonical-1.md) via `canonicalize(value, {limits})`. It sorts object keys, expands tables and emits deterministic UTF-8 text without changing ordinary serialization. This API is absent from 0.3.0. The historical profile remains the default in 0.5.0. The historical Core 0.2 verification campaign recorded 68,988 cross-platform byte comparisons; finite test coverage does not prove universal conformance.
 
 ## Compatibility and versioning
 
@@ -99,6 +99,7 @@ See the [compatibility policy](spec/compatibility.md) for separate language, pac
 ## Native values (0.5.0)
 
 ```js
+import { parse, stringify, canonicalize, toJSON } from '@sxl-lang/core';
 const value = parse('@array(decimal)[12.50,18.99,24.75]');
 stringify(value); // @array(decimal)[12.5,18.99,24.75]
 canonicalize(value, {profile: 'sxl-core-0.3-canonical-1'});
@@ -106,12 +107,12 @@ canonicalize(value, {profile: 'sxl-core-0.3-canonical-1'});
 toJSON('@int(9007199254740993)', {native: 'string'}); // JSON string
 ```
 
-Import `canonicalize` alongside the other SDK functions. The historical canonical profile remains the default and rejects native values. SDK `toJSON` rejects native values by default; explicit string projection loses type identity. Exact numbers use bigint-backed immutable values; timestamps normalize to UTC at nanosecond precision. The CLI also rejects native JSON conversion by default; `sxl to-json --native-as-string` explicitly enables lossy string projection. The candidate adds `maxExactNumberDigits` (default 4096). See [Core 0.3 fixtures](conformance/core-0.3.json). Version 0.5.0 is published and public-install verified. Historical readers reject native syntax; negotiate Core 0.3 support before sending it. Ordinary JSON numbers remain JavaScript numbers; use explicit native exact values for precision-sensitive data.
+The historical canonical profile remains the default and rejects native values. SDK `toJSON` rejects native values by default; explicit string projection loses type identity. Exact numbers use bigint-backed immutable values; timestamps normalize to UTC at nanosecond precision. The CLI also rejects native JSON conversion by default; `sxl to-json --native-as-string` explicitly enables lossy string projection. Version 0.5.0 adds `maxExactNumberDigits` (default 4096). See [Core 0.3 fixtures](conformance/core-0.3.json). Version 0.5.0 is published and public-install verified. Historical readers reject native syntax; negotiate Core 0.3 support before sending it. Ordinary JSON numbers remain JavaScript numbers; use explicit native exact values for precision-sensitive data.
 
 ## Release interoperability
 
-The candidate passed native differential tests against pinned .NET and PowerShell revisions on Linux, Windows and macOS ([workflow evidence](https://github.com/sxl-lang/sxl-typescript/actions/runs/48695828922)). This is finite test coverage, not proof of universal conformance.
+The 0.5.0 release candidate passed native differential tests against pinned .NET and PowerShell revisions on Linux, Windows and macOS ([workflow evidence](https://github.com/sxl-lang/sxl-typescript/actions/runs/48695828922)). This is finite test coverage, not proof of universal conformance.
 
 ## Upstream snapshot policy
 
-`upstream-snapshots.json` records the immutable central specification and fixture revision. Local copies support offline tests and preserve the npm package layout; they are not independently normative. Update the pin and corresponding files together through a reviewed PR. The Upstream snapshot integrity workflow compares every listed file byte-for-byte against the pinned central checkout. Language changes must originate in the central repository.
+`upstream-snapshots.json` records the immutable central specification and fixture revision. Local copies may retain historical status metadata; consult the central repository for current release status. Local copies support offline tests and preserve the npm package layout; they are not independently normative. Update the pin and corresponding files together through a reviewed PR. The Upstream snapshot integrity workflow compares every listed file byte-for-byte against the pinned central checkout. Language changes must originate in the central repository.

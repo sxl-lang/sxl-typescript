@@ -1,4 +1,6 @@
-# Roadmap
+# Historical roadmap snapshot
+
+This inherited roadmap records pre-release planning. For current priorities and status, see the [central roadmap](https://github.com/sxl-lang/sxl/blob/main/ROADMAP.md) and [central issues](https://github.com/sxl-lang/sxl/issues). Core 0.3 is published in SDK 0.5.0; repository separation is complete. The original text below is retained for history.
 
 ## Completed baseline
 - Core 0.1 draft and reference implementation (PR 1).
