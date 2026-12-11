@@ -15,3 +15,7 @@ Source, CLI, package metadata and lockfile, package/browser tests, parser and se
 ## Cutover gates
 
 Verify independent SDK CI; adapt central research and ecosystem workflows to pinned SDK checkout; verify offline research and differential parity; propose cleanup PRs for owner approval. Preserve original history and historical release tags. No paid evaluation or publication is authorized by this migration.
+
+## Implemented checkpoint
+
+Central PRs #50–52 and SDK PRs #2–3 are merged. Research execution and copied results have been removed from the SDK; shared benchmark dependencies and historical documentation remain. Central documentation is authoritative. Final verification and issue closure are tracked in sxl-lang/sxl#45 and #1.
