@@ -17,9 +17,14 @@ try {
  assert.ok(paths.every(p=>["bin/sxl.mjs","dist/index.js","dist/index.d.ts","dist/native-scalars.js","dist/native-scalars.d.ts","LICENSE","README.md","spec/core.md","spec/core-0.3.md","spec/canonical-0.3-1.md","spec/canonical-1.md","spec/compatibility.md","package.json","CHANGELOG.md"].includes(p)),paths.join(","));
  writeFileSync(join(temp,"package.json"),JSON.stringify({private:true,type:"module"}));
  npm(["install","--offline","--ignore-scripts","--no-audit","--no-fund",join(temp,pack.filename)],temp);
- const source=`import {parse,stringify,fromJSON,toJSON,canonicalize,parseNativeScalar,nativeInline} from ${JSON.stringify(manifest.name)};
+ const source=`import {parse,stringify,fromJSON,toJSON,canonicalize,parseNativeScalar,nativeInline,NativeJSONError} from ${JSON.stringify(manifest.name)};
  import assert from "node:assert/strict";
  assert.equal(nativeInline(parseNativeScalar("int","9007199254740993")),"@int(9007199254740993)");
+ const exact="@int(9007199254740993)";
+ assert.equal(canonicalize(parse(exact),{profile:"sxl-core-0.3-canonical-1"}),exact);
+ assert.throws(()=>canonicalize(parse(exact)));
+ assert.throws(()=>toJSON(exact),NativeJSONError);
+ assert.equal(JSON.parse(toJSON(exact,{native:"string"})),"9007199254740993");
  const v=[{id:1,status:"Ready"}];
  assert.deepEqual(parse(stringify(v)),v);
  assert.equal(canonicalize(parse("{z:1,a:2}")),"{a:2,z:1}");
@@ -31,6 +36,8 @@ try {
  execFileSync(process.execPath,[resolve(root,"node_modules/typescript/bin/tsc"),"--noEmit","--strict","--target","ES2022","--module","NodeNext",join(temp,"consumer.ts")],{cwd:temp,stdio:"inherit"});
  const installedCli=join(temp,"node_modules",manifest.name,"bin/sxl.mjs");
  assert.equal(execFileSync(process.execPath,[installedCli,"from-json"],{input:'{"id":1}',encoding:"utf8"}),"{id:1}\n");
+ assert.equal(execFileSync(process.execPath,[installedCli,"to-json","--native-as-string"],{input:"@int(9007199254740993)",encoding:"utf8"}).trim(),JSON.stringify("9007199254740993"));
+ assert.throws(()=>execFileSync(process.execPath,[installedCli,"to-json"],{input:"@int(9007199254740993)",stdio:["pipe","pipe","pipe"]}),e=>e.status===1);
  assert.equal(npm(["exec","--offline","--","sxl","--version"],temp).trim(),manifest.version);
  console.log("Packed ESM and TypeScript consumer checks passed");
 } finally {rmSync(temp,{recursive:true,force:true});}

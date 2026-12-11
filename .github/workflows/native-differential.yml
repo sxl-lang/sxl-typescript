@@ -1,0 +1,55 @@
+name: Native cross-SDK differential
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  differential:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        peer: [dotnet, powershell]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/checkout@v4
+        if: matrix.peer == 'dotnet'
+        with:
+          repository: sxl-lang/sxl-dotnet
+          ref: 557ba6b2357524f16366942adbba6ed362e67294
+          path: peer
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: matrix.peer == 'powershell'
+        with:
+          repository: sxl-lang/sxl-powershell
+          ref: 3189086075c85fec3f0c90d42efb24b6663158c8
+          path: peer
+          persist-credentials: false
+      - if: matrix.peer == 'dotnet'
+        working-directory: peer
+        run: dotnet build conformance/Probe/Probe.csproj -c Release
+      - if: matrix.peer == 'dotnet'
+        working-directory: peer
+        run: node conformance/native-differential.mjs ..
+      - if: matrix.peer == 'powershell'
+        working-directory: peer
+        shell: pwsh
+        run: ./scripts/Build-Module.ps1
+      - if: matrix.peer == 'powershell'
+        working-directory: peer
+        run: node tests/native-differential.mjs ..

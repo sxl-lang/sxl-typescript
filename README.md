@@ -6,9 +6,9 @@ SXL is an early-stage, open-specification, human-readable structured exchange la
 
 The [central SXL repository](https://github.com/sxl-lang/sxl) owns the language specification and shared conformance fixtures. This repository owns the TypeScript SDK, CLI, implementation tests and npm publication. Language research is maintained in the central repository.
 
-## Current status: Core 0.3 release candidate
+## Current status: 0.5.0 Core 0.3 release candidate
 
-This checkout implements [Core 0.3](spec/core-0.3.md), including native date, timestamp, integer and decimal values, typed arrays and table columns. The published npm package remains 0.4.0 (Core 0.2); .NET and PowerShell 0.3.0 have been published and public-install verified. The [historical Core 0.2 contract](spec/core.md) remains unchanged. Schemas, references, state synchronization and intent remain future work.
+Version 0.5.0 of this SDK implements [Core 0.3](spec/core-0.3.md), including native date, timestamp, integer and decimal values, typed arrays and table columns. The published npm package remains 0.4.0 (Core 0.2); .NET and PowerShell 0.3.0 have been published and public-install verified. The [historical Core 0.2 contract](spec/core.md) remains unchanged. Schemas, references, state synchronization and intent remain future work.
 
 ```text
 {customers:@table(id,name,active)[
@@ -90,13 +90,13 @@ The 0.4.0 SDK supports configurable parser and serializer budgets and a dedicate
 
 ## Canonical encoding
 
-Version 0.4.0 implements the optional [Canonical Encoding Profile 1](spec/canonical-1.md) via `canonicalize(value, {limits})`. It sorts object keys, expands tables and emits deterministic UTF-8 text without changing ordinary serialization. This API is absent from 0.3.0. Install the published 0.4.0 release. The candidate SDKs passed 68,988 cross-platform byte comparisons; finite test coverage does not prove universal conformance.
+Version 0.4.0 implements the optional [Canonical Encoding Profile 1](spec/canonical-1.md) via `canonicalize(value, {limits})`. It sorts object keys, expands tables and emits deterministic UTF-8 text without changing ordinary serialization. This API is absent from 0.3.0. The historical profile remains the default in 0.5.0. The candidate SDKs passed 68,988 cross-platform byte comparisons; finite test coverage does not prove universal conformance.
 
 ## Compatibility and versioning
 
 See the [compatibility policy](spec/compatibility.md) for separate language, package and profile identifiers, explicit version selection and migration boundaries. No version header is introduced; Core 0.3 adds native syntax that historical readers reject.
 
-## Native values (unreleased Core 0.3 checkout)
+## Native values (0.5.0 candidate)
 
 ```js
 const value = parse('@array(decimal)[12.50,18.99,24.75]');
@@ -106,7 +106,11 @@ canonicalize(value, {profile: 'sxl-core-0.3-canonical-1'});
 toJSON('@int(9007199254740993)', {native: 'string'}); // JSON string
 ```
 
-Import `canonicalize` alongside the other SDK functions. The historical canonical profile remains the default and rejects native values. SDK `toJSON` rejects native values by default; explicit string projection loses type identity. Exact numbers use bigint-backed immutable values; timestamps normalize to UTC at nanosecond precision. The CLI also rejects native JSON conversion by default; `sxl to-json --native-as-string` explicitly enables lossy string projection. The candidate adds `maxExactNumberDigits` (default 4096). See [Core 0.3 fixtures](conformance/core-0.3.json). No new package has been published.
+Import `canonicalize` alongside the other SDK functions. The historical canonical profile remains the default and rejects native values. SDK `toJSON` rejects native values by default; explicit string projection loses type identity. Exact numbers use bigint-backed immutable values; timestamps normalize to UTC at nanosecond precision. The CLI also rejects native JSON conversion by default; `sxl to-json --native-as-string` explicitly enables lossy string projection. The candidate adds `maxExactNumberDigits` (default 4096). See [Core 0.3 fixtures](conformance/core-0.3.json). The 0.5.0 candidate is not yet published. Historical readers reject native syntax; negotiate Core 0.3 support before sending it. Ordinary JSON numbers remain JavaScript numbers; use explicit native exact values for precision-sensitive data.
+
+## Candidate interoperability
+
+The candidate passed native differential tests against pinned .NET and PowerShell revisions on Linux, Windows and macOS ([workflow evidence](https://github.com/sxl-lang/sxl-typescript/actions/runs/48695828922)). This is finite test coverage, not proof of universal conformance.
 
 ## Upstream snapshot policy
 
