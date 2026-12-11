@@ -1,6 +1,6 @@
 # Releasing the SXL TypeScript SDK
 
-The existing npm package `@sxl-lang/core` retains its identity and version history. The central [SXL repository](https://github.com/sxl-lang/sxl) owns the specification. This repository is the approved SDK publication destination; 0.5.0 was published here.
+The existing npm package `@sxl-lang/core` retains its identity and version history. The central [SXL repository](https://github.com/sxl-lang/sxl) owns the specification. This repository is the approved SDK publication destination; 0.5.0 and 0.5.1 were published here.
 
 ## Publisher configuration (migration completed)
 
@@ -12,4 +12,4 @@ After passing CI and explicit owner authorization, dispatch Publish npm package 
 
 ESM only, Node >=22; packed browser tests cover Chromium, Firefox and WebKit. Historical release tags and provenance remain in the central repository.
 
-The owner authorized retaining the repository publication gate at true after the verified 0.5.0 release. This does not authorize future releases: each manual dispatch requires explicit owner approval. Verified release evidence: https://github.com/sxl-lang/sxl-typescript/actions/runs/48697877589.
+The owner authorized retaining the repository publication gate at true after the verified 0.5.0 release. This does not authorize future releases: each manual dispatch requires explicit owner approval. The 0.5.1 release also verifies strict JSON Unicode import against the public package in both CLI table modes. Verified 0.5.1 release: https://github.com/sxl-lang/sxl-typescript/actions/runs/48837629205. Verified 0.5.0 release evidence: https://github.com/sxl-lang/sxl-typescript/actions/runs/48697877589.
