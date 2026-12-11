@@ -2,13 +2,13 @@
 
 **Beyond JSON. Built for an intelligent world.**
 
-SXL is an early-stage, open-specification, human-readable structured exchange language for humans, AI agents and software. Its long-term goal is to exchange data, meaning and declarative intent without conflating requests with execution authority.
+Official TypeScript and JavaScript SDK and Node.js CLI for SXL, an experimental human-readable structured exchange language.
 
 The [central SXL repository](https://github.com/sxl-lang/sxl) owns the language specification and shared conformance fixtures. This repository owns the TypeScript SDK, CLI, implementation tests and npm publication. Language research is maintained in the central repository.
 
 ## Current status: Core 0.3 published
 
-Version 0.5.1 of this SDK implements [Core 0.3](spec/core-0.3.md), including native date, timestamp, integer and decimal values, typed arrays and table columns. The published and public-install verified 0.5.1 patch corrects CLI JSON Unicode import ([issue #9](https://github.com/sxl-lang/sxl-typescript/issues/9)); .NET and PowerShell 0.3.0 have been published and public-install verified. The [historical Core 0.2 contract](spec/core.md) remains unchanged. Schemas, references, state synchronization and intent remain future work.
+Version 0.5.1 of this SDK implements [Core 0.3](spec/core-0.3.md), including native date, timestamp, integer and decimal values, typed arrays and table columns. The published and public-install verified 0.5.1 patch corrects CLI JSON Unicode import ([issue #9](https://github.com/sxl-lang/sxl-typescript/issues/9)). The [historical Core 0.2 contract](spec/core.md) remains unchanged. Schemas, references, state synchronization and intent remain future work.
 
 ```text
 {customers:@table(id,name,active)[
@@ -18,18 +18,6 @@ Version 0.5.1 of this SDK implements [Core 0.3](spec/core-0.3.md), including nat
 ```
 
 Tables decode to arrays of objects. ASCII identifier strings may be bare except reserved literals; other strings must be quoted. JSON interoperability is semantic, subject to JavaScript numeric and JSON conversion behavior.
-
-## Official implementations
-
-| Language | Repository | Package | SXL core |
-| --- | --- | --- | --- |
-| TypeScript / JavaScript | [sxl-lang/sxl-typescript](https://github.com/sxl-lang/sxl-typescript) | [@sxl-lang/core](https://www.npmjs.com/package/@sxl-lang/core) | 0.3 |
-| C# / .NET | [sxl-lang/sxl-dotnet](https://github.com/sxl-lang/sxl-dotnet) | [Sxl.Core 0.3.0](https://www.nuget.org/packages/Sxl.Core/0.3.0) | 0.3 |
-| PowerShell (built on .NET SDK) | [sxl-lang/sxl-powershell](https://github.com/sxl-lang/sxl-powershell) | [SXL 0.3.0](https://www.powershellgallery.com/packages/SXL/0.3.0) | 0.3 |
-
-Install the PowerShell module with `Install-PSResource -Name SXL -Repository PSGallery` in PowerShell 7.4 or newer. It reuses Sxl.Core rather than implementing a separate parser.
-
-Package versions are independent of specification versions. Implementations share the [portable conformance corpus](conformance/README.md). See the [SDK release policy](docs/sdk-release-policy.md).
 
 ## Getting started
 
@@ -68,21 +56,15 @@ The CLI is available from a built checkout via `node bin/sxl.mjs --help`. Instal
 - docs/ — development and design documentation
 - .github/workflows/ — automated verification
 
-## Direction and contribution
+## Contributing
 
-The data layer must stand independently of future semantic and intent layers. Features must justify complexity through measurable benefit. Treat documents as untrusted input; parsing never grants authority or executes operations. SXL is not a programming language or a forced replacement for JSON.
-
-See the [roadmap](https://github.com/sxl-lang/sxl/blob/main/ROADMAP.md), [changelog](CHANGELOG.md), [architecture](https://github.com/sxl-lang/sxl/blob/main/docs/architecture.md), [design decisions](https://github.com/sxl-lang/sxl/blob/main/docs/design-decisions.md), [competitive landscape](https://github.com/sxl-lang/sxl/blob/main/docs/competitive-landscape.md) and [development guide](docs/development.md). Contributions and evidence-based proposals are welcome through issues and pull requests.
+Treat documents as untrusted input; parsing never grants authority or executes operations. See the [development guide](docs/development.md), [changelog](CHANGELOG.md) and [SDK release policy](docs/sdk-release-policy.md). Contributions and evidence-based proposals are welcome through issues and pull requests.
 
 License: [Apache License 2.0](LICENSE).
 
-## Implementing SXL in another language
+## SXL ecosystem
 
-Use the [Core 0.3 specification](spec/core-0.3.md), [canonical profile](spec/canonical-0.3-1.md) and [portable conformance suite](conformance/README.md). The JSON fixtures define expected decoded values and rejection cases independently of the TypeScript API.
-
-## LLM evaluation
-
-See the [provider-neutral evaluation pilot](https://github.com/sxl-lang/sxl/blob/main/docs/llm-evaluation.md) for reproducible comprehension and generation trials. See also the [multimodel evaluation](https://github.com/sxl-lang/sxl/blob/main/docs/multimodel-evaluation-2026-12-09.md) and [context pilot](https://github.com/sxl-lang/sxl/blob/main/docs/context-pilot-results-2026-12-09.md) for measured results and limitations.
+For other implementations, the normative specification, language roadmap and research, visit the [central SXL repository](https://github.com/sxl-lang/sxl). Package versions are independent of specification versions; implementations share the [portable conformance corpus](conformance/README.md).
 
 ## Resource policies
 
