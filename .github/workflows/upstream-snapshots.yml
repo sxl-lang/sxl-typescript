@@ -1,0 +1,29 @@
+name: Upstream snapshot integrity
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read immutable upstream pin
+        id: pin
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync("upstream-snapshots.json","utf8")); if(p.repository!=="sxl-lang/sxl" || !/^[a-f0-9]{40}$/.test(p.revision)) throw Error("Invalid upstream pin"); fs.appendFileSync(process.env.GITHUB_OUTPUT,"revision="+p.revision+"\n");'
+      - uses: actions/checkout@v4
+        with:
+          repository: sxl-lang/sxl
+          ref: ${{ steps.pin.outputs.revision }}
+          path: upstream
+          persist-credentials: false
+      - run: node test/verify-upstream-snapshots.mjs upstream

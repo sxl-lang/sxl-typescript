@@ -1,12 +1,14 @@
-# SXL — Structured Exchange Language
+# SXL TypeScript SDK
 
 **Beyond JSON. Built for an intelligent world.**
 
 SXL is an early-stage, open-specification, human-readable structured exchange language for humans, AI agents and software. Its long-term goal is to exchange data, meaning and declarative intent without conflating requests with execution authority.
 
+The [central SXL repository](https://github.com/sxl-lang/sxl) owns the language specification and shared conformance fixtures. This SDK repository is undergoing a staged migration; historical research and interoperability tooling remain temporarily present until ownership is reconciled.
+
 ## Current status: Core 0.3 release candidate
 
-This checkout implements [Core 0.3](spec/core-0.3.md), including native date, timestamp, integer and decimal values, typed arrays and table columns. Published SDKs remain Core 0.2; independent .NET and PowerShell verification is pending. The [historical Core 0.2 contract](spec/core.md) remains unchanged. Schemas, references, state synchronization and intent remain future work.
+This checkout implements [Core 0.3](spec/core-0.3.md), including native date, timestamp, integer and decimal values, typed arrays and table columns. The published npm package remains 0.4.0 (Core 0.2); .NET and PowerShell 0.3.0 have been published and public-install verified. The [historical Core 0.2 contract](spec/core.md) remains unchanged. Schemas, references, state synchronization and intent remain future work.
 
 ```text
 {customers:@table(id,name,active)[
@@ -21,9 +23,9 @@ Tables decode to arrays of objects. ASCII identifier strings may be bare except 
 
 | Language | Repository | Package | SXL core |
 | --- | --- | --- | --- |
-| TypeScript / JavaScript | [sxl-lang/sxl](https://github.com/sxl-lang/sxl) | [@sxl-lang/core](https://www.npmjs.com/package/@sxl-lang/core) | 0.2 |
-| C# / .NET | [sxl-lang/sxl-dotnet](https://github.com/sxl-lang/sxl-dotnet) | [Sxl.Core 0.2.0](https://www.nuget.org/packages/Sxl.Core/0.2.0) | 0.2 |
-| PowerShell (built on .NET SDK) | [sxl-lang/sxl-powershell](https://github.com/sxl-lang/sxl-powershell) | [SXL 0.2.0](https://www.powershellgallery.com/packages/SXL/0.2.0) | 0.2 |
+| TypeScript / JavaScript | [sxl-lang/sxl-typescript](https://github.com/sxl-lang/sxl-typescript) | [@sxl-lang/core](https://www.npmjs.com/package/@sxl-lang/core) | 0.2 |
+| C# / .NET | [sxl-lang/sxl-dotnet](https://github.com/sxl-lang/sxl-dotnet) | [Sxl.Core 0.3.0](https://www.nuget.org/packages/Sxl.Core/0.3.0) | 0.3 |
+| PowerShell (built on .NET SDK) | [sxl-lang/sxl-powershell](https://github.com/sxl-lang/sxl-powershell) | [SXL 0.3.0](https://www.powershellgallery.com/packages/SXL/0.3.0) | 0.3 |
 
 Install the PowerShell module with `Install-PSResource -Name SXL -Repository PSGallery` in PowerShell 7.4 or newer. It reuses Sxl.Core rather than implementing a separate parser.
 
@@ -59,8 +61,8 @@ The CLI is available from a built checkout via `node bin/sxl.mjs --help`. Instal
 
 ## Repository layout
 
-- spec/ — normative draft
-- src/ — TypeScript reference implementation
+- spec/ — pinned specification snapshots for package compatibility; normative authority is the [central repository](https://github.com/sxl-lang/sxl/tree/main/spec)
+- src/ — TypeScript SDK implementation
 - test/ — conformance and randomized tests
 - benchmarks/ — reproducible comparisons
 - docs/ — development and design documentation
@@ -105,3 +107,7 @@ toJSON('@int(9007199254740993)', {native: 'string'}); // JSON string
 ```
 
 Import `canonicalize` alongside the other SDK functions. The historical canonical profile remains the default and rejects native values. SDK `toJSON` rejects native values by default; explicit string projection loses type identity. Exact numbers use bigint-backed immutable values; timestamps normalize to UTC at nanosecond precision. The CLI also rejects native JSON conversion by default; `sxl to-json --native-as-string` explicitly enables lossy string projection. The candidate adds `maxExactNumberDigits` (default 4096). See [Core 0.3 fixtures](conformance/core-0.3.json). No new package has been published.
+
+## Upstream snapshot policy
+
+`upstream-snapshots.json` records the immutable central specification and fixture revision. Local copies support offline tests and preserve the npm package layout; they are not independently normative. Update the pin and corresponding files together through a reviewed PR. The Upstream snapshot integrity workflow compares every listed file byte-for-byte against the pinned central checkout. Language changes must originate in the central repository.

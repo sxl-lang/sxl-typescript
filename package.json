@@ -19,7 +19,7 @@
     "cbor-x": "1.6.0",
     "@iarna/toml": "2.2.5"
   },
-  "description": "SXL Structured Exchange Language reference parser and serializer",
+  "description": "SXL Structured Exchange Language TypeScript and JavaScript SDK",
   "license": "Apache-2.0",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -48,11 +48,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sxl-lang/sxl.git"
+    "url": "git+https://github.com/sxl-lang/sxl-typescript.git"
   },
-  "homepage": "https://github.com/sxl-lang/sxl#readme",
+  "homepage": "https://github.com/sxl-lang/sxl-typescript#readme",
   "bugs": {
-    "url": "https://github.com/sxl-lang/sxl/issues"
+    "url": "https://github.com/sxl-lang/sxl-typescript/issues"
   },
   "keywords": [
     "sxl",

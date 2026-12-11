@@ -1,0 +1,17 @@
+{
+  "repository": "sxl-lang/sxl",
+  "revision": "9d9ffb9158f37a75793d0b58e81ef356cbae946d",
+  "paths": [
+    "spec/core.md",
+    "spec/core-0.3.md",
+    "spec/canonical-1.md",
+    "spec/canonical-0.3-1.md",
+    "spec/compatibility.md",
+    "conformance/core-0.2.json",
+    "conformance/core-0.3.json",
+    "conformance/canonical-profile-1.json",
+    "conformance/json-unicode.json",
+    "conformance/native-types-draft-1.json",
+    "spec/native-types-draft.md"
+  ]
+}
