@@ -85,6 +85,31 @@ jobs:
           node --input-type=module -e 'import assert from "node:assert/strict"; import {parse,canonicalize,toJSON,NativeJSONError} from "@sxl-lang/core"; const s="@int(9007199254740993)"; assert.equal(canonicalize(parse(s),{profile:"sxl-core-0.3-canonical-1"}),s); assert.throws(()=>toJSON(s),NativeJSONError); assert.equal(JSON.parse(toJSON(s,{native:"string"})),"9007199254740993")'
           test "$(echo '@int(9007199254740993)' | ./node_modules/.bin/sxl to-json --native-as-string)" = '"9007199254740993"'
           if echo '@int(9007199254740993)' | ./node_modules/.bin/sxl to-json; then exit 1; fi
+      - name: Verify strict JSON Unicode import in public CLI
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          set -eu
+          cd "$(mktemp -d)"
+          npm init -y
+          npm install --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org "@sxl-lang/core@$RELEASE_VERSION"
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {spawnSync} from "node:child_process";
+          import {fromJSON} from "@sxl-lang/core";
+          const cli=(args,input)=>spawnSync(process.execPath,["node_modules/@sxl-lang/core/bin/sxl.mjs",...args],{input,encoding:"utf8"});
+          for(const options of [[],["--no-tables"]]) {
+            for(const input of ['"\\uD800"','"\\uDC00"','{"\\uD800":1}','{"a":"\\uD800","a":"ok"}']) {
+              const r=cli(["from-json",...options],input);
+              assert.ifError(r.error); assert.equal(r.status,1); assert.equal(r.stdout,""); assert.match(r.stderr,/Unpaired Unicode surrogate/);
+              assert.throws(()=>fromJSON(input),SyntaxError);
+            }
+            const r=cli(["from-json",...options],'"\\uD83D\\uDE00"');
+            assert.ifError(r.error); assert.equal(r.status,0,r.stderr); assert.equal(JSON.parse(r.stdout),"😀");
+          }
+          const r=cli(["from-json","--no-tables"],'[{"id":1}]');
+          assert.ifError(r.error); assert.equal(r.status,0,r.stderr); assert.equal(r.stdout,"[{id:1}]\n");
+          JS
   github-release:
     needs: verify-public
     runs-on: ubuntu-latest

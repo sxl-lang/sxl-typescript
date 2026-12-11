@@ -8,7 +8,7 @@ The [central SXL repository](https://github.com/sxl-lang/sxl) owns the language 
 
 ## Current status: Core 0.3 published
 
-Version 0.5.0 of this SDK implements [Core 0.3](spec/core-0.3.md), including native date, timestamp, integer and decimal values, typed arrays and table columns. The published npm package is 0.5.0 (Core 0.3); .NET and PowerShell 0.3.0 have been published and public-install verified. The [historical Core 0.2 contract](spec/core.md) remains unchanged. Schemas, references, state synchronization and intent remain future work.
+Version 0.5.0 of this SDK implements [Core 0.3](spec/core-0.3.md), including native date, timestamp, integer and decimal values, typed arrays and table columns. The 0.5.1 release candidate corrects CLI JSON Unicode import (issue #9); the published npm package remains 0.5.0 (Core 0.3) until publication is verified; .NET and PowerShell 0.3.0 have been published and public-install verified. The [historical Core 0.2 contract](spec/core.md) remains unchanged. Schemas, references, state synchronization and intent remain future work.
 
 ```text
 {customers:@table(id,name,active)[
