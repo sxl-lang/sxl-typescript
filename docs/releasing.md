@@ -1,8 +1,8 @@
 # Releasing the SXL TypeScript SDK
 
-The existing npm package `@sxl-lang/core` retains its identity and version history. The central [SXL repository](https://github.com/sxl-lang/sxl) owns the specification. This repository is the SDK publication destination after migration approval.
+The existing npm package `@sxl-lang/core` retains its identity and version history. The central [SXL repository](https://github.com/sxl-lang/sxl) owns the specification. This repository is the approved SDK publication destination; 0.5.0 was published here.
 
-## Migration gate
+## Publisher configuration (migration completed)
 
 The owner must configure npm trusted publishing for GitHub organization `sxl-lang`, repository `sxl-typescript`, workflow `npm-release.yml`, environment `npm-release`, with direct publication permitted. Configure the protected GitHub environment and main-only deployment rules where supported. Disable the old publisher before enabling the new one. Set repository variable `SXL_NPM_RELEASE_ENABLED=true` only after the migration is verified and approved. Never copy credentials or publish from a pull request.
 
