@@ -4,7 +4,7 @@
 
 SXL is an early-stage, open-specification, human-readable structured exchange language for humans, AI agents and software. Its long-term goal is to exchange data, meaning and declarative intent without conflating requests with execution authority.
 
-The [central SXL repository](https://github.com/sxl-lang/sxl) owns the language specification and shared conformance fixtures. This SDK repository is undergoing a staged migration; historical research and interoperability tooling remain temporarily present until ownership is reconciled.
+The [central SXL repository](https://github.com/sxl-lang/sxl) owns the language specification and shared conformance fixtures. This repository owns the TypeScript SDK, CLI, implementation tests and npm publication. Language research is maintained in the central repository.
 
 ## Current status: Core 0.3 release candidate
 
@@ -72,7 +72,7 @@ The CLI is available from a built checkout via `node bin/sxl.mjs --help`. Instal
 
 The data layer must stand independently of future semantic and intent layers. Features must justify complexity through measurable benefit. Treat documents as untrusted input; parsing never grants authority or executes operations. SXL is not a programming language or a forced replacement for JSON.
 
-See the [roadmap](ROADMAP.md), [changelog](CHANGELOG.md), [architecture](docs/architecture.md), [design decisions](docs/design-decisions.md), [competitive landscape](docs/competitive-landscape.md) and [development guide](docs/development.md). Contributions and evidence-based proposals are welcome through issues and pull requests.
+See the [roadmap](https://github.com/sxl-lang/sxl/blob/main/ROADMAP.md), [changelog](CHANGELOG.md), [architecture](https://github.com/sxl-lang/sxl/blob/main/docs/architecture.md), [design decisions](https://github.com/sxl-lang/sxl/blob/main/docs/design-decisions.md), [competitive landscape](https://github.com/sxl-lang/sxl/blob/main/docs/competitive-landscape.md) and [development guide](docs/development.md). Contributions and evidence-based proposals are welcome through issues and pull requests.
 
 License: [Apache License 2.0](LICENSE).
 
@@ -82,7 +82,7 @@ Use the [Core 0.3 specification](spec/core-0.3.md), [canonical profile](spec/can
 
 ## LLM evaluation
 
-See the [provider-neutral evaluation pilot](docs/llm-evaluation.md) for reproducible comprehension and generation trials. See also the [multimodel evaluation](docs/multimodel-evaluation-2026-12-09.md) and [context pilot](docs/context-pilot-results-2026-12-09.md) for measured results and limitations.
+See the [provider-neutral evaluation pilot](https://github.com/sxl-lang/sxl/blob/main/docs/llm-evaluation.md) for reproducible comprehension and generation trials. See also the [multimodel evaluation](https://github.com/sxl-lang/sxl/blob/main/docs/multimodel-evaluation-2026-12-09.md) and [context pilot](https://github.com/sxl-lang/sxl/blob/main/docs/context-pilot-results-2026-12-09.md) for measured results and limitations.
 
 ## Resource policies
 
