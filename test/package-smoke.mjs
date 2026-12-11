@@ -35,6 +35,11 @@ try {
  writeFileSync(join(temp,"consumer.ts"),`import {parse,stringify,canonicalize,parseNativeScalar,type NativeScalar,type Value} from ${JSON.stringify(manifest.name)}; const v: Value=parse("Ready"); stringify(v); canonicalize(v); const exact: NativeScalar=parseNativeScalar("int","9007199254740993");`);
  execFileSync(process.execPath,[resolve(root,"node_modules/typescript/bin/tsc"),"--noEmit","--strict","--target","ES2022","--module","NodeNext",join(temp,"consumer.ts")],{cwd:temp,stdio:"inherit"});
  const installedCli=join(temp,"node_modules",manifest.name,"bin/sxl.mjs");
+ for(const options of [[],["--no-tables"]]){
+  for(const input of ['"\\uD800"','{"a":"\\uD800","a":"ok"}']) assert.throws(()=>execFileSync(process.execPath,[installedCli,"from-json",...options],{input,stdio:["pipe","pipe","pipe"]}),e=>e.status===1 && e.stdout.length===0 && /Unpaired Unicode surrogate/.test(e.stderr.toString()));
+  assert.equal(JSON.parse(execFileSync(process.execPath,[installedCli,"from-json",...options],{input:'"\\uD83D\\uDE00"',encoding:"utf8"})),"😀");
+ }
+ assert.equal(execFileSync(process.execPath,[installedCli,"from-json","--no-tables"],{input:'[{"id":1}]',encoding:"utf8"}),"[{id:1}]\\n".replace("\\n","\n"));
  assert.equal(execFileSync(process.execPath,[installedCli,"from-json"],{input:'{"id":1}',encoding:"utf8"}),"{id:1}\n");
  assert.equal(execFileSync(process.execPath,[installedCli,"to-json","--native-as-string"],{input:"@int(9007199254740993)",encoding:"utf8"}).trim(),JSON.stringify("9007199254740993"));
  assert.throws(()=>execFileSync(process.execPath,[installedCli,"to-json"],{input:"@int(9007199254740993)",stdio:["pipe","pipe","pipe"]}),e=>e.status===1);
