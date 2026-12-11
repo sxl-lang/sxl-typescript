@@ -1,6 +1,6 @@
 # SXL CLI
 
-Version 0.3.0 of @sxl-lang/core includes the sxl executable. The published 0.2.0 package does not include it. From a checkout run npm ci and npm run build, then node bin/sxl.mjs --help. For the historical CLI release, install globally with npm install -g @sxl-lang/core@0.3.0 or use npm exec --package=@sxl-lang/core@0.3.0 -- sxl --help.
+The sxl executable was introduced in @sxl-lang/core 0.3.0 and is included in the published 0.5.0 release. The published 0.2.0 package does not include it. From a checkout run npm ci and npm run build, then node bin/sxl.mjs --help. For Core 0.3, install globally with npm install -g @sxl-lang/core@0.5.0 or use npm exec --package=@sxl-lang/core@0.5.0 -- sxl --help.
 
 ```sh
 sxl validate data.sxl
@@ -15,6 +15,6 @@ Input is a single UTF-8 file or stdin (omit the filename or use -). One leading 
 
 Exit codes: 0 success, 1 invalid input or I/O failure, 2 usage error. Errors go to stderr. SXL parser errors include source, one-based line and UTF-16 column derived from the parser offset; JSON errors use native Node diagnostics. Locations identify parser detection points, not necessarily the exact offending character. No in-place writes. Do not redirect output to the same input file because the shell may truncate it before the CLI runs.
 
-JSON conversion follows the core's JavaScript numeric and duplicate-key semantics; negative zero may be lost when converting to JSON. The CLI bounds raw input and output using SDK default byte limits (16 MiB each, output excluding final newline). It still buffers input and output. It never executes parsed content. Use external resource limits for untrusted large inputs.
+JSON conversion follows JavaScript numeric and duplicate-key semantics. In 0.5.0, CLI from-json uses JSON.parse directly rather than the SDK fromJSON Unicode validation; use the SDK adapter when strict JSON Unicode validation is required (see [tracked discrepancy](https://github.com/sxl-lang/sxl-typescript/issues/9)). Negative zero may be lost when converting to JSON. The CLI bounds raw input and output using SDK default byte limits (16 MiB each, output excluding final newline). It still buffers input and output. It never executes parsed content. Use external resource limits for untrusted large inputs.
 
 Published 0.5.0 CLI behavior follows [Core 0.3](../spec/core-0.3.md) and accepts native syntax for validation and formatting; --no-tables disables both table and native structural selection. Native to-json conversion uses the SDK policy: reject by default, or explicitly select lossy canonical payload strings with `--native-as-string`. This flag applies only to to-json and may be combined with --pretty. No canonical encoding CLI option is currently provided.
