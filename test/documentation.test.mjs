@@ -13,3 +13,9 @@ test("README native example", () => {
   assert.throws(() => toJSON("@int(9007199254740993)"), NativeJSONError);
   assert.throws(() => fromJSON('"\\ud800"'), SyntaxError);
 });
+
+test("0.5.1 documented JSON import options", () => {
+  assert.equal(fromJSON('[{"id":1}]', false), "[{id:1}]");
+  assert.equal(fromJSON('[{"id":1}]', {tables:false}), "[{id:1}]");
+  assert.throws(() => fromJSON('{"a":"\\uD800","a":"ok"}', false), SyntaxError);
+});
