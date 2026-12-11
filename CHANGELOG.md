@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Align CLI JSON import with SDK strict Unicode validation, preserving table selection and historical SXL parsing. Add optional serialization options to `fromJSON` (existing calls unchanged). See #9.
+
 ## 0.5.0 — Core 0.3
 
 - Add first-class date, timestamp, exact integer and decimal values to unified parse/stringify APIs.
